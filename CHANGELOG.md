@@ -11,6 +11,14 @@ and versions in lockstep with the
 [`noyalib`](https://github.com/sebastienrousseau/noyalib) core crate —
 see that repository's `CHANGELOG.md` for the release-wide notes.
 
+## [Unreleased]
+
+### Dependencies
+
+- VS Code extension: vscode-languageclient 11.0.0 -> 11.0.1, with
+  vscode-languageserver-protocol 3.18.6 and vscode-jsonrpc 10.0.1
+  (#127).
+
 ## [v0.0.64] - 2026-11-24
 
 ### Changed
