@@ -13,11 +13,23 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ## [Unreleased]
 
+## [v0.0.65] - 2026-12-07
+
+### Changed
+
+- The exact core pin advances to `=0.0.65`. The core now reports a
+  non-printable character in a scalar or comment at the character
+  itself, not where scanning stopped (noyalib #552), and its
+  `validate-schema` feature moves to jsonschema 0.63.
+
 ### Dependencies
 
 - VS Code extension: vscode-languageclient 11.0.0 -> 11.0.1, with
   vscode-languageserver-protocol 3.18.6 and vscode-jsonrpc 10.0.1
   (#127).
+- GitHub Actions group update (#131).
+- `regex` 1.13.2 in the lockfiles, which jsonschema 0.63 needs.
+- VS Code extension: vscode-languageclient 12.0.0 (#132).
 
 ## [v0.0.64] - 2026-11-24
 
