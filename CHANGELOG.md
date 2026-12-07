@@ -38,6 +38,8 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 - GitHub Actions group update (#131).
 - `regex` 1.13.2 in the lockfiles, which jsonschema 0.63 needs.
 - VS Code extension: vscode-languageclient 12.0.0 (#132).
+- VS Code extension: minimatch 11.0.10 (#130), which fixes
+  GHSA-3924-r96c-gp9w.
 
 ## [v0.0.64] - 2026-11-24
 
