@@ -13,11 +13,33 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ## [Unreleased]
 
+## [v0.0.65] - 2026-12-07
+
+### Security
+
+- `serde_json` 1.0.157, now the minimum in the manifest, so no
+  version affected by RUSTSEC-2026-0649 (a `RawValue` taken from a
+  `Map` skips JSON validation) or RUSTSEC-2026-0650 (stack overflow
+  parsing deeply nested input into a `Value`) can resolve. Every
+  lockfile moves from 1.0.154 or earlier.
+
+### Changed
+
+- The exact core pin advances to `=0.0.65`. The core now reports a
+  non-printable character in a scalar or comment at the character
+  itself, not where scanning stopped (noyalib #552), and its
+  `validate-schema` feature moves to jsonschema 0.63.
+
 ### Dependencies
 
 - VS Code extension: vscode-languageclient 11.0.0 -> 11.0.1, with
   vscode-languageserver-protocol 3.18.6 and vscode-jsonrpc 10.0.1
   (#127).
+- GitHub Actions group update (#131).
+- `regex` 1.13.2 in the lockfiles, which jsonschema 0.63 needs.
+- VS Code extension: vscode-languageclient 12.0.0 (#132).
+- VS Code extension: minimatch 11.0.10 (#130), which fixes
+  GHSA-3924-r96c-gp9w.
 
 ## [v0.0.64] - 2026-11-24
 
