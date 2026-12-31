@@ -74,6 +74,9 @@ Install the language-server binary with Cargo:
 cargo install noyalib-lsp --locked
 ```
 
+Cargo cannot install the manual page. In a clone, `make install` puts the
+server and `man noyalib-lsp` under `/usr/local`, or under `PREFIX`.
+
 The VS Code extension source lives under [`editors/vscode/`](editors/vscode/).
 Other LSP clients start the `noyalib-lsp` binary over stdio.
 
