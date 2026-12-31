@@ -1,0 +1,70 @@
+.\" SPDX-FileCopyrightText: 2026 Noyalib
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.\" Written by hand: noyalib-lsp reads its own arguments. tests/man.rs
+.\" compares this page with the output of noyalib-lsp --help.
+.TH NOYALIB\-LSP 1 2026-12-31 "noyalib-lsp 0.0.65" "User Commands"
+.SH NAME
+noyalib-lsp \- YAML language server for editors
+.SH SYNOPSIS
+.B noyalib\-lsp
+.br
+.B noyalib\-lsp
+.RB [ \-\-version | \-\-help ]
+.SH DESCRIPTION
+.B noyalib\-lsp
+helps an editor with YAML files.
+It reports syntax errors while you type, formats a document and keeps its
+comments, and says what the document holds, for example a mapping.
+.PP
+You do not start it yourself: your editor starts it.
+Without an option it reads messages of the Language Server Protocol from
+the standard input and answers on the standard output, each with a
+.B Content\-Length
+header.
+In a terminal it seems to hang, because it waits for a message.
+.PP
+A message that it cannot read gets an error as its answer, and the server
+goes on with the next one.
+A message may have 256 MiB at most.
+.SH OPTIONS
+.TP
+\fB\-\-version\fR, \fB\-V\fR
+Print the version and stop.
+.TP
+\fB\-\-help\fR, \fB\-h\fR
+Print a short help text and stop.
+.SH EXIT STATUS
+.TP
+.B 0
+The editor asked the server to shut down and then to exit, the standard
+input ended, or the version or the help text was printed.
+.TP
+.B 1
+The editor asked the server to exit, but not to shut down first.
+.TP
+.B 2
+An argument is not known.
+.TP
+.B 3
+The standard input cannot be read or the standard output cannot be
+written.
+.SH EXAMPLES
+See that the server is installed and answers.
+This message asks it to exit without a shutdown first, so it ends with 1:
+.PP
+.EX
+$ printf \(aqContent\-Length: 33\er\en\er\en{"jsonrpc":"2.0","method":"exit"}\(aq | noyalib\-lsp
+$ echo $?
+1
+.EE
+.PP
+How to set up VS Code, Zed, Neovim, Helix, Emacs and other editors:
+.PP
+.EX
+https://github.com/sebastienrousseau/noyalib\-lsp/blob/main/docs/editor\-setup.md
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/noyalib/issues>.
+.SH SEE ALSO
+.BR noyafmt (1),
+.BR noyavalidate (1)
